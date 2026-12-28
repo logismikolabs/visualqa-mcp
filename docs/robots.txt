@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://logismikolabs.github.io/visualqa-mcp/sitemap.xml

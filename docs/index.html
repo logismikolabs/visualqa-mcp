@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>visualqa-mcp: Visual Verification for Coding Agents | Logismiko Labs</title>
+  <meta name="description" content="MCP server that lets coding agents capture a page, diff it against a baseline, run quick visual heuristics, and return PASS or FAIL with a screenshot inside the workspace." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.github.io/visualqa-mcp/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="visualqa-mcp: Logismiko Labs" />
+  <meta property="og:title" content="visualqa-mcp: Visual Verification for Coding Agents" />
+  <meta property="og:description" content="Capture, diff, and verify pages from an MCP client, with workspace path guards and size caps." />
+  <meta property="og:url" content="https://logismikolabs.github.io/visualqa-mcp/" />
+  <meta property="og:image" content="https://logismikolabs.github.io/visualqa-mcp/assets/social-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="visualqa-mcp: Visual Verification for Coding Agents" />
+  <meta name="twitter:description" content="Capture, diff, and verify pages from an MCP client, with workspace path guards and size caps." />
+  <meta name="twitter:image" content="https://logismikolabs.github.io/visualqa-mcp/assets/social-preview.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#">
+        <img src="./favicon.svg" alt="" width="26" height="26" />
+        <span>visualqa-mcp</span>
+        <span class="brand-pill">v0.1.0</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu"><label for="nav-toggle" class="nav-toggle-btn">Menu</label>
+      <nav class="nav-links">
+        <a href="#tools">Tools</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#usage">Usage</a>
+        <a href="https://logismikolabs.github.io/">Logismiko Labs</a>
+        <a href="https://github.com/logismikolabs/visualqa-mcp">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Logismiko Labs · Open Source</div>
+          <h1>Let agents see the UI they change.</h1>
+          <p class="lead">
+            An MCP server that captures a page, diffs it against a baseline with pngtool, runs quick
+            visual heuristics, and returns PASS or FAIL with the screenshot, inside the workspace.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#usage">Quick Start</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/visualqa-mcp/releases">Releases</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/visualqa-mcp">View Source</a>
+          </div>
+          <div class="install-box">
+            <code id="install-cmd">npm install https://github.com/logismikolabs/visualqa-mcp/releases/download/v0.1.0/visualqa-mcp-0.1.0.tgz</code>
+            <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="../assets/social-preview.svg" alt="visualqa-mcp by Logismiko Labs: visual verification for coding agents over MCP" />
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Tools</h2>
+          <p>A stdio Model Context Protocol server with three tools and guardrails around every one.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>capture_page</h3>
+            <p>Opens an http(s) URL with Playwright, saves a PNG under <code>.visualqa/</code>, and reports horizontal overflow, broken images, and console errors.</p>
+          </article>
+          <article class="feature-card">
+            <h3>verify_page</h3>
+            <p>Compares the capture with its baseline using pngtool pixel diffing and returns PASS or FAIL, the changed-pixel ratio, and the diff image.</p>
+          </article>
+          <article class="feature-card">
+            <h3>diff_images</h3>
+            <p>Diffs two PNG files already in the workspace, writes a highlighted diff image, and returns the ratio and verdict.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Workspace Safety</h3>
+            <p>Every path must resolve inside <code>VISUALQA_WORKSPACE</code>; oversize captures are deleted and reported.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Host Allowlist</h3>
+            <p>Optionally restrict URLs with <code>VISUALQA_ALLOWED_HOSTS</code>, and cap viewports with width and height limits.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Protocol</h3>
+            <p>Handles initialize with version negotiation, ping, tools/list, and tools/call over newline-delimited JSON-RPC.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <h2>How It Works</h2>
+          <p>An agent asks; the server captures, compares, and answers with a concise finding list.</p>
+        </div>
+        <div class="pipe">
+          <article class="pipe-step">
+            <span class="pipe-num">Step 1</span>
+            <h3>Capture</h3>
+            <p>Chromium loads the page, waits for network idle, and saves a full-page PNG inside the workspace.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 2</span>
+            <h3>Compare</h3>
+            <p>A missing baseline is created; otherwise pngtool diffs current against baseline with per-channel thresholding.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 3</span>
+            <h3>Heuristics</h3>
+            <p>Overflow, broken images, and console errors are collected during the same page load.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 4</span>
+            <h3>Answer</h3>
+            <p>The tool result carries the verdict, the diff ratio, file paths, and the image when under the inline limit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="usage" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Start</h2>
+          <p>Build from source, install Chromium, then add the server to your MCP client.</p>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Shell</span>
+            <span>Setup</span>
+          </div>
+          <pre><code>npm install
+npx playwright install chromium
+npm run build
+VISUALQA_WORKSPACE=/absolute/path/to/project node dist/cli.js</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>JSON</span>
+            <span>MCP client config</span>
+          </div>
+          <pre><code>{
+  "mcpServers": {
+    "visualqa": {
+      "command": "node",
+      "args": ["/absolute/path/to/visualqa-mcp/dist/cli.js"],
+      "env": { "VISUALQA_WORKSPACE": "/absolute/path/to/your/project" }
+    }
+  }
+}</code></pre>
+        </div>
+        <p>
+          Pixel diffs are not semantic, and captures are single page loads. Environment variables,
+          tool arguments, and limits are documented in the
+          <a href="https://github.com/logismikolabs/visualqa-mcp#readme">README</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>visualqa-mcp</strong> by <a href="https://logismikolabs.github.io/">Logismiko Labs</a> · MIT License
+      </div>
+      <div>
+        <a href="./llms.txt">llms.txt</a> ·
+        <a href="https://github.com/logismikolabs/visualqa-mcp">GitHub</a> ·
+        <a href="https://github.com/logismikolabs/visualqa-mcp/releases">Releases</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyInstall() {
+      const text = document.getElementById('install-cmd').textContent;
+      navigator.clipboard?.writeText(text);
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    }
+  </script>
+</body>
+</html>

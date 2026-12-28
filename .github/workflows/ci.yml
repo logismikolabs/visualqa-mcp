@@ -23,6 +23,9 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Check version references
+        run: node -e "const fs=require('fs');const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));const readme=fs.readFileSync('README.md','utf8');const m=readme.match(/releases\/download\/v([0-9.]+)\//);if(m&&m[1]!==pkg.version){console.error('README install URL version '+m[1]+' != package.json '+pkg.version);process.exit(1)}"
+
       - name: Typecheck
         run: |
           npm run typecheck

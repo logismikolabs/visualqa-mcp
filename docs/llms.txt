@@ -1,0 +1,24 @@
+# visualqa-mcp
+
+> MCP server that lets coding agents verify their own UI changes: capture a page, diff against a baseline, run quick visual heuristics, and return a concise finding list inside the workspace.
+
+- Repository: https://github.com/logismikolabs/visualqa-mcp
+- Documentation: https://logismikolabs.github.io/visualqa-mcp/
+- Releases: https://github.com/logismikolabs/visualqa-mcp/releases
+- Maintainer: Logismiko Labs (https://logismikolabs.github.io/)
+
+## Install
+
+npm install https://github.com/logismikolabs/visualqa-mcp/releases/download/v0.1.0/visualqa-mcp-0.1.0.tgz
+npx playwright install chromium
+
+## Tools
+
+capture_page { url, name?, viewport_width?, viewport_height?, full_page? }
+verify_page { url, baseline?, max_diff_ratio?, update_baseline? }
+diff_images { baseline, current, out?, threshold?, max_diff_ratio? }
+
+## Configuration
+
+VISUALQA_WORKSPACE=/path/to/project
+VISUALQA_ALLOWED_HOSTS=localhost,127.0.0.1
