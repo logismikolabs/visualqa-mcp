@@ -15,7 +15,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-workflow
+  group: pages
   cancel-in-progress: true
 
 jobs:
@@ -27,26 +27,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check whether Pages deploys from GitHub Actions
-        id: pages
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TYPE=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo none)
-          echo "build_type=$TYPE" >> "$GITHUB_OUTPUT"
-
       - name: Assemble site artifact
-        if: steps.pages.outputs.build_type == 'workflow'
         run: |
           mkdir -p _site/assets
           cp -r docs/* _site/
           cp -r assets/* _site/assets/
+          sed -i 's|\.\./assets/|./assets/|g' _site/index.html
 
       - uses: actions/upload-pages-artifact@v5
-        if: steps.pages.outputs.build_type == 'workflow'
         with:
           path: _site
 
       - id: deployment
-        if: steps.pages.outputs.build_type == 'workflow'
         uses: actions/deploy-pages@v5
