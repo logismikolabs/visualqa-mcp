@@ -38,11 +38,17 @@ Screenshot and diff images are returned both as a workspace path and as inline i
 
 ## Installation
 
-Install directly from the latest GitHub Release (no npm registry or auth required; Playwright and pngtool come from their registries), then install Chromium once:
+Install from npm (Playwright and pngtool come from their registries), then install Chromium once:
 
 ```bash
-npm install https://github.com/logismikolabs/visualqa-mcp/releases/download/v0.1.0/visualqa-mcp-0.1.0.tgz
+npm install -g @logismikolabs/visualqa-mcp
 npx playwright install chromium
+```
+
+Or run it without installing it globally:
+
+```bash
+npx -y @logismikolabs/visualqa-mcp
 ```
 
 Or run directly from source:
@@ -75,7 +81,7 @@ Claude Desktop, Claude Code, Cursor, and other MCP clients take a server entry l
 }
 ```
 
-After installing the package from npm, `npx -y visualqa-mcp` can replace the `node ...` command.
+After installing the package from npm, `npx -y @logismikolabs/visualqa-mcp` can replace the `node ...` command.
 
 ## Configuration
 
@@ -92,7 +98,7 @@ Screenshots are written to `.visualqa/<name>.png`, baselines to `.visualqa/<name
 ## Library
 
 ```ts
-import { McpServer, createTools, createWorkspaceConfig } from 'visualqa-mcp';
+import { McpServer, createTools, createWorkspaceConfig } from '@logismikolabs/visualqa-mcp';
 
 const config = createWorkspaceConfig({ root: process.cwd() });
 const server = new McpServer({ name: 'visualqa-mcp', version: '0.1.0', tools: createTools(config) });

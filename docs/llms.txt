@@ -9,7 +9,7 @@
 
 ## Install
 
-npm install https://github.com/logismikolabs/visualqa-mcp/releases/download/v0.1.0/visualqa-mcp-0.1.0.tgz
+npm install -g @logismikolabs/visualqa-mcp
 npx playwright install chromium
 
 ## Tools

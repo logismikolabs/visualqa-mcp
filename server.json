@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.logismikolabs/visualqa-mcp",
+  "title": "visualqa-mcp",
+  "description": "Visual verification for coding agents: capture, baseline-diff and report UI changes over MCP.",
+  "repository": {
+    "url": "https://github.com/logismikolabs/visualqa-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@logismikolabs/visualqa-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VISUALQA_WORKSPACE",
+          "description": "Workspace root; every path argument must resolve inside it (defaults to the current directory).",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "VISUALQA_ALLOWED_HOSTS",
+          "description": "Comma-separated hostnames the server may open, for example localhost,127.0.0.1.",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

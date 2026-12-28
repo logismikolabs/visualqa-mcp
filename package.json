@@ -1,5 +1,9 @@
 {
-  "name": "visualqa-mcp",
+  "name": "@logismikolabs/visualqa-mcp",
+  "mcpName": "io.github.logismikolabs/visualqa-mcp",
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.1.0",
   "description": "MCP server that lets coding agents verify their own UI changes: capture a page, diff against a baseline, run quick visual heuristics, and return a concise finding list with a screenshot inside the workspace.",
   "type": "module",
