@@ -1,0 +1,62 @@
+{
+  "name": "visualqa-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets coding agents verify their own UI changes: capture a page, diff against a baseline, run quick visual heuristics, and return a concise finding list with a screenshot inside the workspace.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "visualqa-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run typecheck && npm run typecheck:tests && npm run build && npm test",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "typecheck:tests": "tsc -p tsconfig.test.json"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "visual-qa",
+    "screenshot",
+    "playwright",
+    "coding-agents",
+    "ai-agents",
+    "visual-testing",
+    "typescript"
+  ],
+  "author": "logismikolabs <logismikolabs@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/logismikolabs/visualqa-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logismikolabs/visualqa-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/logismikolabs/visualqa-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0",
+    "pngtool": "https://github.com/logismikolabs/pngtool/releases/download/v0.1.0/pngtool-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
