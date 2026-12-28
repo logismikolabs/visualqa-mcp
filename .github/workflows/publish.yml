@@ -2,6 +2,7 @@ name: Publish to npm and MCP Registry
 
 on:
   push:
+    branches: [main]
     tags:
       - 'v*'
   workflow_dispatch:
@@ -27,22 +28,35 @@ jobs:
 
       - name: Check for npm token
         if: env.NODE_AUTH_TOKEN == ''
-        run: echo "::notice::Skipping publish: add a repository secret named NPM_TOKEN (an npm token with publish rights for the @logismikolabs scope)."
+        run: 'echo "::notice::Skipping publish. Add a repository secret named NPM_TOKEN (an npm token with publish rights for the @logismikolabs scope)."'
+
+      - name: Check if this version is already on npm
+        id: check
+        if: env.NODE_AUTH_TOKEN != ''
+        run: |
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "${NAME}@${VERSION}" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "Skipping ${NAME}@${VERSION}: already published."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Install dependencies
-        if: env.NODE_AUTH_TOKEN != ''
+        if: env.NODE_AUTH_TOKEN != '' && steps.check.outputs.published != 'true'
         run: npm install --no-audit --no-fund
 
       - name: Publish to npm
-        if: env.NODE_AUTH_TOKEN != ''
+        if: env.NODE_AUTH_TOKEN != '' && steps.check.outputs.published != 'true'
         run: npm publish --provenance --access public
 
       - name: Install cosign
-        if: env.NODE_AUTH_TOKEN != ''
+        if: env.NODE_AUTH_TOKEN != '' && steps.check.outputs.published != 'true'
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
 
       - name: Download and verify mcp-publisher
-        if: env.NODE_AUTH_TOKEN != ''
+        if: env.NODE_AUTH_TOKEN != '' && steps.check.outputs.published != 'true'
         run: |
           set -euo pipefail
           os="$(uname -s | tr '[:upper:]' '[:lower:]')"
@@ -61,7 +75,7 @@ jobs:
           rm -f "$archive" "$archive.sigstore.json"
 
       - name: Wait for the npm version in server.json
-        if: env.NODE_AUTH_TOKEN != ''
+        if: env.NODE_AUTH_TOKEN != '' && steps.check.outputs.published != 'true'
         timeout-minutes: 10
         run: |
           node --input-type=module <<'JS'
@@ -92,9 +106,9 @@ jobs:
           JS
 
       - name: Authenticate to MCP Registry
-        if: env.NODE_AUTH_TOKEN != ''
+        if: env.NODE_AUTH_TOKEN != '' && steps.check.outputs.published != 'true'
         run: ./mcp-publisher login github-oidc
 
       - name: Publish server to MCP Registry
-        if: env.NODE_AUTH_TOKEN != ''
+        if: env.NODE_AUTH_TOKEN != '' && steps.check.outputs.published != 'true'
         run: ./mcp-publisher publish
