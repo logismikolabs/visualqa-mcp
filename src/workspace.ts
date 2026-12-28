@@ -69,7 +69,7 @@ export function validateUrl(url: string, config: WorkspaceConfig): URL {
 function slugFromUrl(url: string): string {
   try {
     const parsed = new URL(url);
-    const path = parsed.pathname === '/' ? 'home' : parsed.pathname;
+    const path = parsed.pathname === '/' ? '-home' : parsed.pathname;
     return `${parsed.hostname}${path}`;
   } catch {
     return 'page';
