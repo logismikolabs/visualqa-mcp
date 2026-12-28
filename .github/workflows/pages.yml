@@ -27,11 +27,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
       - name: Assemble site artifact
         run: |
           mkdir -p _site/assets
