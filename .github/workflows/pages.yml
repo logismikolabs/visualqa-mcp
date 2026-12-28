@@ -1,0 +1,52 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'assets/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-workflow
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check whether Pages deploys from GitHub Actions
+        id: pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TYPE=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo none)
+          echo "build_type=$TYPE" >> "$GITHUB_OUTPUT"
+
+      - name: Assemble site artifact
+        if: steps.pages.outputs.build_type == 'workflow'
+        run: |
+          mkdir -p _site/assets
+          cp -r docs/* _site/
+          cp -r assets/* _site/assets/
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.build_type == 'workflow'
+        with:
+          path: _site
+
+      - id: deployment
+        if: steps.pages.outputs.build_type == 'workflow'
+        uses: actions/deploy-pages@v5
