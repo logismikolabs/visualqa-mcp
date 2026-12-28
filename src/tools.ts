@@ -158,6 +158,10 @@ async function verifyPage(config: WorkspaceConfig, args: Record<string, unknown>
   const fullPage = args.full_page !== false;
   const maxDiffRatio = optionalNumber(args, 'max_diff_ratio') ?? 0.01;
   if (maxDiffRatio < 0 || maxDiffRatio > 1) throw new Error('max_diff_ratio must be between 0 and 1');
+  const threshold = optionalNumber(args, 'threshold') ?? 10;
+  if (!Number.isInteger(threshold) || threshold < 0 || threshold > 255) {
+    throw new Error('threshold must be an integer between 0 and 255');
+  }
   const updateBaseline = args.update_baseline === true;
 
   const name = safeName(optionalString(args, 'name'), parsedUrl.href);
@@ -181,7 +185,7 @@ async function verifyPage(config: WorkspaceConfig, args: Record<string, unknown>
     return { text: lines.join('\n'), imagePath: currentPath };
   }
 
-  const diff = await comparePngImages(baselinePath, currentPath, diffPath, 10);
+  const diff = await comparePngImages(baselinePath, currentPath, diffPath, Math.trunc(threshold));
   if (!diff.comparable) {
     lines.push('Result: FAIL, images could not be compared (different dimensions or unsupported PNG format)');
     return { text: lines.join('\n'), imagePath: currentPath };
@@ -240,6 +244,7 @@ export function createTools(config: WorkspaceConfig): ToolDefinition[] {
       name: 'capture_page',
       description:
         'Capture a screenshot of an http(s) URL into .visualqa/ inside the workspace and report page heuristics (horizontal overflow, broken images, console errors).',
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: {
         type: 'object',
         properties: {
@@ -256,6 +261,7 @@ export function createTools(config: WorkspaceConfig): ToolDefinition[] {
       name: 'verify_page',
       description:
         'Capture a page and compare it with its baseline screenshot using pngtool pixel diffing plus quick visual heuristics. Creates or updates the baseline when missing or when update_baseline is true. Returns PASS or FAIL.',
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
       inputSchema: {
         type: 'object',
         properties: {
@@ -263,6 +269,7 @@ export function createTools(config: WorkspaceConfig): ToolDefinition[] {
           name: { type: 'string', description: 'File name stem under .visualqa/ (default derived from the URL)' },
           baseline: { type: 'string', description: 'Baseline image path inside the workspace (default .visualqa/<name>.baseline.png)' },
           max_diff_ratio: { type: 'number', minimum: 0, maximum: 1, description: 'Largest allowed changed-pixel ratio (default 0.01)' },
+          threshold: { type: 'integer', minimum: 0, maximum: 255, description: 'Per-channel difference threshold (default 10)' },
           update_baseline: { type: 'boolean', description: 'Overwrite the baseline with the current screenshot' },
           ...VIEWPORT_SCHEMA,
         },
@@ -274,6 +281,7 @@ export function createTools(config: WorkspaceConfig): ToolDefinition[] {
     {
       name: 'diff_images',
       description: 'Diff two PNG screenshots inside the workspace with pngtool and write a highlighted diff image.',
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         type: 'object',
         properties: {

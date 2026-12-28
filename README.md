@@ -14,6 +14,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
   <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
   <a href="https://github.com/logismikolabs/visualqa-mcp/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/visualqa-mcp/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/@logismikolabs/visualqa-mcp"><img src="https://img.shields.io/npm/v/@logismikolabs/visualqa-mcp?label=npm" alt="npm version" /></a>
   <a href="https://github.com/logismikolabs/visualqa-mcp/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/visualqa-mcp" alt="Latest release" /></a>
 </p>
 
@@ -31,7 +32,7 @@
 | Tool | What it does |
 | --- | --- |
 | `capture_page` | Opens an http(s) URL, saves a PNG under `.visualqa/` in the workspace, and reports page heuristics: horizontal overflow, broken images, console errors |
-| `verify_page` | Captures the page, compares it with its baseline using pngtool pixel diffing (default budget 1% changed pixels), and returns `PASS` or `FAIL` plus the diff image. Creates the baseline when none exists, and replaces it when `update_baseline` is true |
+| `verify_page` | Captures the page, compares it with its baseline using pngtool pixel diffing (default budget 1% changed pixels, default per-channel threshold 10), and returns `PASS` or `FAIL` plus the diff image. Creates the baseline when none exists, and replaces it when `update_baseline` is true |
 | `diff_images` | Diffs two PNG files already in the workspace, writes a highlighted diff image, and returns the ratio and verdict |
 
 Screenshot and diff images are returned both as a workspace path and as inline image content when they are under the inline limit (4 MB by default).

@@ -16,6 +16,7 @@ function makeServer(): McpServer {
       name: 'echo',
       description: 'Echo text',
       inputSchema: { type: 'object', properties: { text: { type: 'string' } } },
+      annotations: { readOnlyHint: true },
       handler: async (args) => ({ text: `echo:${String(args.text ?? '')}` }),
     },
     {
@@ -125,6 +126,8 @@ describe('MCP protocol', () => {
     const list = await call(server, { jsonrpc: '2.0', id: 1, method: 'tools/list' });
     expect(list?.result.tools.map((tool: any) => tool.name)).toEqual(['echo', 'boom']);
     expect(list?.result.tools[0].inputSchema).toEqual({ type: 'object', properties: { text: { type: 'string' } } });
+    expect(list?.result.tools[0].annotations).toEqual({ readOnlyHint: true });
+    expect(list?.result.tools[1].annotations).toBeUndefined();
 
     const ok = await call(server, {
       jsonrpc: '2.0',

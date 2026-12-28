@@ -11,6 +11,8 @@ export interface ToolDefinition {
   name: string;
   description: string;
   inputSchema: Record<string, unknown>;
+  /** Optional MCP tool hints, such as readOnlyHint or destructiveHint. */
+  annotations?: Record<string, unknown>;
   handler: (args: Record<string, unknown>) => Promise<ToolResult>;
 }
 
@@ -93,6 +95,7 @@ export class McpServer {
               name: tool.name,
               description: tool.description,
               inputSchema: tool.inputSchema,
+              ...(tool.annotations ? { annotations: tool.annotations } : {}),
             })),
           });
         case 'tools/call': {
