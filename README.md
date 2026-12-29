@@ -124,6 +124,7 @@ Exports: `McpServer`, `startStdioServer`, `createTools`, `createWorkspaceConfig`
 - [pngtool](https://github.com/logismikolabs/pngtool): the zero-dependency PNG primitives behind the pixel diffing.
 - Writing: [AI agent architecture](https://logismikolabs.com/writing/ai-agent-architecture.html) and [Visual QA with screencheck](https://logismikolabs.com/writing/visual-qa-with-screencheck.html).
 - [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+- Need help fixing what the audit finds? See [Logismiko Labs services](https://logismikolabs.com/#services).
 
 ## Development
 
